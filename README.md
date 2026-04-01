@@ -355,6 +355,43 @@ Click "AI Ops" in the UI — the system will:
 
 ---
 
+## Why It Can Automatically Reason and Act
+
+SuperBizAgent works because it combines multiple AI system patterns into one controlled workflow instead of relying on a single one-shot model response.
+
+- **RAG** grounds the model with internal runbooks, SOPs, and architecture docs
+- **ReAct** lets the agent reason step by step and decide what to check next
+- **Multi-Agent Orchestration** separates planning, execution, retrieval, and analysis responsibilities
+- **Tool Calling / MCP-style Integration** allows the agent to query metrics, logs, and internal knowledge with structured inputs and outputs
+- **Memory + SSE Streaming** support multi-turn investigations and real-time operator feedback
+
+In practice, the agent does not guess root causes directly. It gathers evidence from documents, Prometheus alerts, and logs, correlates those signals, and then generates a structured diagnosis with recommended next actions.
+
+### Example
+
+For an alert like `payment-service 5xx spike`, the system can:
+
+1. retrieve relevant runbooks from the knowledge base
+2. query metrics such as error rate, latency, CPU, and saturation
+3. inspect logs for timeout or exception patterns
+4. compare the observed signals against known incident patterns
+5. produce a root-cause hypothesis, remediation plan, and incident summary
+
+---
+
+## Additional Documentation
+
+- [Detailed design and implementation notes](docs/oncall-automation-agent-explained.md)
+
+This document explains:
+
+- what the system does end to end
+- why it can automatically reason, call tools, and generate operational guidance
+- how RAG, ReAct, multi-agent orchestration, and MCP-style tool integrations work together
+- how ticket preprocessing and evidence-based remediation planning are implemented
+
+---
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
